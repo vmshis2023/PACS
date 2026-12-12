@@ -1,0 +1,307 @@
+/* ===== Khối thông tin liên hệ đơn vị ===== */
+.lh {
+  --lh-accent: var(--app-primary);
+  --lh-bubble-bg: color-mix(in srgb, var(--app-primary) 12%, transparent);
+  --lh-text: var(--app-text);
+  --lh-muted: var(--app-text-muted);
+  --lh-line: var(--app-border);
+  --lh-hot: #dc2626;
+  display: grid;
+  gap: 14px;
+  color: var(--lh-text);
+}
+
+[data-theme='dark'] .lh {
+  --lh-hot: #f87171;
+}
+
+.lh-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lh-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Icon trong ô tròn có viền mảnh */
+.lh-bubble {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid color-mix(in srgb, var(--lh-accent) 35%, transparent);
+  border-radius: 50%;
+  background: var(--lh-bubble-bg);
+  color: var(--lh-accent);
+  font-size: 15px;
+}
+
+.lh-row__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.lh-row__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--lh-muted);
+}
+
+.lh-row__value,
+.lh-row__text a {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--lh-text);
+  overflow-wrap: anywhere;
+}
+
+.lh-row > .lh-row__value {
+  padding-top: 5px;
+}
+
+.lh-row__text a {
+  text-decoration: none;
+}
+
+.lh-row__text a:hover {
+  color: var(--lh-accent);
+  text-decoration: underline;
+}
+
+/* Hotline: nút bấm gọi */
+.lh-hotlines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.lh-hotline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--lh-accent) 35%, transparent);
+  border-radius: 12px;
+  background: var(--lh-bubble-bg);
+  color: var(--lh-text);
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+a.lh-hotline:hover {
+  border-color: var(--lh-accent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--lh-accent) 22%, transparent);
+  transform: translateY(-1px);
+}
+
+.lh-hotline__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--lh-accent);
+  color: #fff;
+  font-size: 16px;
+}
+
+.lh-hotline__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.lh-hotline__label {
+  font-size: 11px;
+  color: var(--lh-muted);
+}
+
+.lh-hotline__number {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.lh-hotline.is-hot {
+  border-color: color-mix(in srgb, var(--lh-hot) 45%, transparent);
+  background: color-mix(in srgb, var(--lh-hot) 10%, transparent);
+}
+
+.lh-hotline.is-hot .lh-hotline__icon {
+  background: var(--lh-hot);
+}
+
+.lh-hotline.is-hot .lh-hotline__number {
+  color: var(--lh-hot);
+}
+
+a.lh-hotline.is-hot:hover {
+  border-color: var(--lh-hot);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--lh-hot) 25%, transparent);
+}
+
+/* Mạng xã hội: icon tròn viền mảnh */
+.lh-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lh-social {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid color-mix(in srgb, var(--lh-accent) 45%, transparent);
+  border-radius: 50%;
+  color: var(--lh-accent);
+  font-size: 18px;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+
+.lh-social:hover {
+  background: var(--lh-accent);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.lh a:focus-visible {
+  outline: 2px solid var(--lh-accent);
+  outline-offset: 2px;
+}
+
+/* ===== Bản đầy đủ: chân trang nền gradient, chữ trắng ===== */
+.lh--full {
+  --lh-accent: #ffffff;
+  --lh-bubble-bg: rgba(255, 255, 255, 0.12);
+  --lh-text: #ffffff;
+  --lh-muted: rgba(255, 255, 255, 0.75);
+  --lh-hot: #ffe08a;
+  gap: 24px;
+  text-align: left;
+}
+
+/* Trên nền đỏ thương hiệu: icon trắng trong vòng tròn viền trắng mảnh (giống website BV) */
+.lh--full .lh-bubble {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: transparent;
+}
+
+.lh--full .lh-hotline {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.lh--full a.lh-hotline:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.lh--full .lh-hotline__icon {
+  background: #fff;
+  color: var(--brand-to);
+}
+
+.lh--full .lh-hotline.is-hot {
+  border-color: rgba(255, 224, 138, 0.7);
+  background: rgba(255, 224, 138, 0.14);
+}
+
+.lh--full .lh-hotline.is-hot .lh-hotline__icon {
+  background: #ffe08a;
+  color: var(--brand-to);
+}
+
+.lh--full .lh-social {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.lh--full .lh-social:hover {
+  background: #fff;
+  color: var(--brand-to);
+}
+
+.lh-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lh-brand__card {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.lh-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 28px;
+}
+
+.lh-cols > section {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.lh-heading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lh-text);
+}
+
+.lh--full .lh-hotlines {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 991px) {
+  .lh-cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .lh-cols > section:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 575px) {
+  .lh-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lh-brand__card img {
+    height: 44px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lh-hotline,
+  .lh-social {
+    transition: none;
+  }
+
+  a.lh-hotline:hover,
+  .lh-social:hover {
+    transform: none;
+  }
+}

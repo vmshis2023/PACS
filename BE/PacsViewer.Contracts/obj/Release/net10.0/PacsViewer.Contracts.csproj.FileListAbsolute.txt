@@ -1,0 +1,12 @@
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Contracts\bin\Release\net10.0\PacsViewer.Contracts.deps.json
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Contracts\bin\Release\net10.0\PacsViewer.Contracts.dll
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Contracts\bin\Release\net10.0\PacsViewer.Contracts.pdb
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Contracts\obj\Release\net10.0\PacsViewer.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Contracts\obj\Release\net10.0\PacsViewer.Contracts.AssemblyInfoInputs.cache
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Contracts\obj\Release\net10.0\PacsViewer.Contracts.AssemblyInfo.cs
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Contracts\obj\Release\net10.0\PacsViewer.Contracts.csproj.CoreCompileInputs.cache
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Contracts\obj\Release\net10.0\PacsViewer.Contracts.dll
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Contracts\obj\Release\net10.0\refint\PacsViewer.Contracts.dll
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Contracts\obj\Release\net10.0\PacsViewer.Contracts.pdb
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Contracts\obj\Release\net10.0\ref\PacsViewer.Contracts.dll
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Contracts\obj\Release\net10.0\PacsView.0D471B00.Up2Date

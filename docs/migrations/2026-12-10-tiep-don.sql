@@ -1,0 +1,11 @@
+/*
+  Bộ đếm cho tiếp đón độc lập HIS:
+    SEQ_ACCESSION   số tiếp nhận (AccessionNumber) = yyMMdd + 6 chữ số, quay vòng sau 999999 mỗi ngày là dư dùng
+    SEQ_PATIENT_ID  mã người bệnh tự cấp NB00000001...
+*/
+IF OBJECT_ID('dbo.SEQ_ACCESSION', 'SO') IS NULL
+    CREATE SEQUENCE dbo.SEQ_ACCESSION AS int START WITH 1 INCREMENT BY 1 MINVALUE 1 MAXVALUE 999999 CYCLE CACHE 50;
+GO
+IF OBJECT_ID('dbo.SEQ_PATIENT_ID', 'SO') IS NULL
+    CREATE SEQUENCE dbo.SEQ_PATIENT_ID AS bigint START WITH 1 INCREMENT BY 1 MINVALUE 1 CACHE 50;
+GO

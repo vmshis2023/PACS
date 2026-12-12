@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+*.local
+.vite
+.DS_Store
+
+# Log/tạm khi dev
+dev.log
+*-install.log
+
+# Ảnh DICOM mẫu để test cục bộ (CÓ THỂ là dữ liệu bệnh nhân) - KHÔNG commit
+public/sample.dcm
+public/demo/

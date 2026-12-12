@@ -1,0 +1,36 @@
+{
+  "name": "pacsviewerweb-fe",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@cornerstonejs/core": "^3.0.0",
+    "@cornerstonejs/dicom-image-loader": "^3.0.0",
+    "@cornerstonejs/tools": "^3.0.0",
+    "@tanstack/react-query": "^5.108.4",
+    "antd": "^6.7.2",
+    "axios": "^1.21.1",
+    "dayjs": "^1.11.23",
+    "dicom-parser": "^1.8.21",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@originjs/vite-plugin-commonjs": "^1.0.3",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.90.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.6"
+  }
+}

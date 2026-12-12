@@ -1,0 +1,13 @@
+# Bí mật — không đưa lên GitHub (mật khẩu DB, khoá...)
+BE/PacsViewer.Api/appsettings.Development.json
+BE/PacsViewer.Api/appsettings.Production.json
+
+# Đồ riêng của Claude Code (bản sao lưu, cấu hình máy)
+.claude/backups/
+.claude/settings.local.json
+
+# Rác hệ điều hành / trình soạn thảo
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vs/

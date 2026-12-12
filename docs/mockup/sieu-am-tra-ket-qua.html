@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Mockup - Trả kết quả siêu âm</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .col-l { flex: 1 1 60%; overflow: auto; padding: 12px; }
+  .col-r { flex: 0 0 40%; max-width: 520px; overflow: auto; padding: 12px 12px 12px 0; }
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+  .tabs button { border: 0; background: transparent; padding: 8px 14px; cursor: pointer; font: inherit; border-bottom: 2px solid transparent; color: var(--mut); }
+  .tabs button.on { color: var(--pri); border-color: var(--pri); font-weight: 600; }
+  .pn { display: none; } .pn.on { display: block; }
+  table.t { width: 100%; border-collapse: collapse; }
+  table.t th, table.t td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; }
+  table.t th { background: #f1f5fb; font-size: 12px; }
+  table.t td input, table.t td select { border: 0; padding: 3px; }
+  .biom { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .biom div { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+  .biom small { color: var(--mut); display: block; }
+  .biom input { border: 0; padding: 2px 0; font-size: 16px; font-weight: 600; }
+  .imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .im { position: relative; background: #05080d; border: 2px solid #1b2636; border-radius: 6px; aspect-ratio: 4/3; display: grid; place-items: center; color: #64748b; font-size: 11px; cursor: pointer; }
+  .im.sel { border-color: var(--pri); }
+  .im .no { position: absolute; left: 5px; top: 5px; background: var(--pri); color: #fff; border-radius: 10px; min-width: 20px; text-align: center; font-size: 12px; padding: 0 5px; }
+  .im .ck { position: absolute; right: 5px; top: 5px; }
+  .im svg { width: 70%; opacity: .6; }
+  .sheet { background: #fff; border: 1px solid #aab; box-shadow: 0 2px 8px #0002; aspect-ratio: 1/1.2; padding: 10px; font-size: 9px; display: flex; flex-direction: column; gap: 4px; }
+  .sheet h5 { margin: 0; text-align: center; font-size: 11px; }
+  .sheet .g { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: auto; }
+  .sheet .g div { background: #05080d; aspect-ratio: 4/3; color: #94a3b8; display: grid; place-items: center; }
+  .acts { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 12px; background: #fff; border-top: 1px solid var(--line); }
+  .acts .sp { flex: 1; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <b>PACS · Trả kết quả siêu âm</b><span class="sp"></span>
+  <a href="#">Bắt hình từ máy siêu âm</a><a href="#">← Danh sách ca</a><span>BS. Nguyễn Thị D</span>
+</div>
+<div class="pt">
+  <span><em>Họ tên</em><strong>TRAN THI E</strong></span><span><em>Mã BN</em>26047501</span><span><em>Năm sinh / Giới</em>1992 · Nữ</span>
+  <span><em>Mã ca chụp</em>261209.0201</span><span><em>Chỉ định</em>Siêu âm thai</span><span><em>Máy</em>US-HS2200 · US</span>
+  <span><em>Trạng thái</em><span class="tag warn">Đang đọc</span></span>
+</div>
+
+<div class="main">
+  <div class="pane col-l">
+    <div class="card" style="padding:12px">
+      <div class="row">
+        <div><label class="f" style="margin-top:0">Loại siêu âm / mẫu</label>
+          <select id="tpl"><option value="thai">Siêu âm thai</option><option value="bung">Siêu âm ổ bụng tổng quát</option><option value="phukhoa">Siêu âm phụ khoa</option><option value="tim">Siêu âm tim</option></select></div>
+        <div><label class="f" style="margin-top:0">Đầu dò</label><select><option>Convex 3.5 MHz</option><option>Âm đạo 7.5 MHz</option><option>Linear 10 MHz</option></select></div>
+      </div>
+      <div class="tabs" style="margin-top:12px" id="tabs">
+        <button class="on" data-p="p1">Mô tả</button><button data-p="p2">Chỉ số thai</button><button data-p="p3">Kết luận</button>
+      </div>
+
+      <div class="pn on" id="p1">
+        <label class="f" style="margin-top:0">Kỹ thuật</label>
+        <input type="text" value="Siêu âm qua thành bụng, đầu dò Convex">
+        <label class="f">Mô tả theo bộ phận <span class="note">(chọn câu mẫu hoặc gõ tự do)</span></label>
+        <table class="t">
+          <tr><th style="width:24%">Bộ phận</th><th>Mô tả</th><th style="width:15%">Mẫu</th></tr>
+          <tr><td>Tử cung - buồng ối</td><td><input type="text" value="Tử cung to đều theo tuổi thai, 1 buồng ối."></td><td><select><option>Bình thường</option></select></td></tr>
+          <tr><td>Thai</td><td><input type="text" value="Thai 1, tim thai đều, 150 l/p, cử động thai (+)."></td><td><select><option>Bình thường</option></select></td></tr>
+          <tr><td>Nhau</td><td><input type="text" value="Nhau bám mặt sau, độ trưởng thành I."></td><td><select><option>Bình thường</option></select></td></tr>
+          <tr><td>Nước ối</td><td><input type="text" value="Bình thường, AFI 12 cm."></td><td><select><option>Bình thường</option></select></td></tr>
+          <tr><td>Cổ tử cung</td><td><input type="text" value="Đóng, dài 35 mm."></td><td><select><option>Bình thường</option></select></td></tr>
+          <tr><td>Phần phụ</td><td><input type="text" placeholder="Không thấy bất thường"></td><td><select><option>—</option></select></td></tr>
+        </table>
+      </div>
+
+      <div class="pn" id="p2">
+        <label class="f" style="margin-top:0">Các số đo thai</label>
+        <div class="biom">
+          <div><small>BPD (mm)</small><input type="number" value="52"></div><div><small>HC (mm)</small><input type="number" value="188"></div>
+          <div><small>AC (mm)</small><input type="number" value="170"></div><div><small>FL (mm)</small><input type="number" value="37"></div>
+          <div><small>CRL (mm)</small><input type="number" placeholder="—"></div><div><small>Tim thai (l/p)</small><input type="number" value="150"></div>
+          <div><small>AFI (cm)</small><input type="number" value="12"></div><div><small>Cổ tử cung (mm)</small><input type="number" value="35"></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div><label class="f">Tuổi thai theo siêu âm</label><input type="text" value="22 tuần 3 ngày" readonly style="background:#f1f5fb"></div>
+          <div><label class="f">Cân nặng ước tính (EFW)</label><input type="text" value="520 g ± 70" readonly style="background:#f1f5fb"></div>
+          <div><label class="f">Ngày dự sinh</label><input type="text" value="14/04/2027" readonly style="background:#f1f5fb"></div>
+        </div>
+        <div class="row"><div><label class="f">Ngôi thai</label><select><option>Đầu</option><option>Mông</option><option>Ngang</option></select></div>
+          <div><label class="f">Giới tính thai</label><select><option>Không xác định</option><option>Trai</option><option>Gái</option></select></div></div>
+        <p class="note">Các ô màu xám tự tính từ số đo (công thức Hadlock); bác sĩ có thể ghi đè.</p>
+      </div>
+
+      <div class="pn" id="p3">
+        <label class="f" style="margin-top:0">Kết luận</label>
+        <textarea rows="4">Thai 1 sống trong tử cung, tuổi thai khoảng 22 tuần 3 ngày. Chưa thấy bất thường hình thái trên siêu âm.</textarea>
+        <label class="f">Đề nghị</label><input type="text" value="Khám thai định kỳ, siêu âm lại theo hẹn.">
+        <div class="row"><div><label class="f">Bác sĩ siêu âm</label><select><option>BS. Nguyễn Thị D</option></select></div>
+          <div><label class="f">Ngày giờ</label><input type="text" value="09/12/2026 14:05"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane col-r">
+    <div class="card" style="padding:12px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <b>Ảnh siêu âm</b> <span class="note" id="cnt">8 ảnh · 4 ảnh được chọn in</span><span style="flex:1"></span>
+        <button class="btn sm">Mở màn hình bắt hình</button>
+      </div>
+      <div class="imgs" id="imgs" style="margin-top:8px"></div>
+      <p class="note">Bấm ảnh để chọn/bỏ chọn in. Số trên ảnh là thứ tự in trên phiếu (đổi thứ tự ở màn hình bắt hình).</p>
+    </div>
+    <div class="card" style="padding:12px;margin-top:10px">
+      <div style="display:flex;align-items:center;gap:8px"><b>Xem trước phiếu</b><span style="flex:1"></span>
+        <select style="width:auto"><option>4 ảnh / trang</option><option>6 ảnh / trang</option><option>2 ảnh / trang</option></select></div>
+      <div class="sheet" style="margin-top:8px">
+        <h5>PHIẾU KẾT QUẢ SIÊU ÂM THAI</h5>
+        <div>Họ tên: TRAN THI E · 1992 · Mã BN: 26047501</div>
+        <div>Mô tả: Tử cung to đều theo tuổi thai, 1 buồng ối ...</div>
+        <div>Kết luận: Thai 1 sống trong tử cung, ~22 tuần 3 ngày.</div>
+        <div class="g" id="sheetImgs"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="acts">
+  <button class="btn pri">Lưu</button><button class="btn">Lưu và in</button><button class="btn">In phiếu</button>
+  <span class="sp"></span>
+  <button class="btn ok">Duyệt kết quả</button><button class="btn bad">Huỷ duyệt</button>
+</div>
+<div class="ribbon">Mockup tĩnh, chưa nối dữ liệu</div>
+
+<script>
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#tabs button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+    document.querySelectorAll('.pn').forEach(p => p.classList.toggle('on', p.id === b.dataset.p));
+  });
+  // 8 ảnh mẫu, 4 ảnh được chọn in
+  const sel = [true, true, false, true, false, true, false, false];
+  const imgs = document.getElementById('imgs'), sheet = document.getElementById('sheetImgs');
+  const ico = '<svg viewBox="0 0 100 60"><path d="M50 55 L10 5 Q50 -8 90 5 Z" fill="#94a3b8" opacity=".5"/><ellipse cx="50" cy="28" rx="14" ry="10" fill="#cbd5e1" opacity=".7"/></svg>';
+  function render() {
+    imgs.innerHTML = ''; sheet.innerHTML = ''; let n = 0;
+    sel.forEach((s, i) => {
+      if (s) n++;
+      const d = document.createElement('div'); d.className = 'im' + (s ? ' sel' : '');
+      d.innerHTML = ico + (s ? `<span class="no">${n}</span>` : '') + `<input class="ck" type="checkbox" ${s ? 'checked' : ''}>`;
+      d.onclick = () => { sel[i] = !sel[i]; render(); }; imgs.appendChild(d);
+      if (s && n <= 4) { const g = document.createElement('div'); g.textContent = 'Ảnh ' + (i + 1); sheet.appendChild(g); }
+    });
+    document.getElementById('cnt').textContent = `${sel.length} ảnh · ${n} ảnh được chọn in`;
+  }
+  render();
+</script>
+</body>
+</html>

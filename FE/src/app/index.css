@@ -1,0 +1,53 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  background: #0a0a0a;
+  color: #e6e6e6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Cornerstone viewport canvas must never show focus outline / selection */
+.cs-viewport-element,
+.cs-viewport-element * {
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Cửa sổ (Modal) không cuộn theo trang: khung cố định, chỉ phần nội dung bên trong có thanh cuộn. */
+.ant-modal {
+  top: 16px !important;
+  padding-bottom: 0 !important;
+  max-width: calc(100vw - 16px);
+}
+.ant-modal .ant-modal-container {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 32px);
+}
+.ant-modal .ant-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.ant-modal-wrap {
+  overflow: hidden !important;
+}

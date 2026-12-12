@@ -1,0 +1,17 @@
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\bin\Release\net10.0\PacsViewer.Application.deps.json
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\bin\Release\net10.0\PacsViewer.Application.dll
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\bin\Release\net10.0\PacsViewer.Application.pdb
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\bin\Release\net10.0\PacsViewer.Contracts.dll
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\bin\Release\net10.0\PacsViewer.Domain.dll
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\bin\Release\net10.0\PacsViewer.Domain.pdb
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\bin\Release\net10.0\PacsViewer.Contracts.pdb
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\obj\Release\net10.0\PacsViewer.Application.csproj.AssemblyReference.cache
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\obj\Release\net10.0\PacsViewer.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\obj\Release\net10.0\PacsViewer.Application.AssemblyInfoInputs.cache
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\obj\Release\net10.0\PacsViewer.Application.AssemblyInfo.cs
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\obj\Release\net10.0\PacsViewer.Application.csproj.CoreCompileInputs.cache
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\obj\Release\net10.0\PacsView.EA37EAA0.Up2Date
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\obj\Release\net10.0\PacsViewer.Application.dll
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\obj\Release\net10.0\refint\PacsViewer.Application.dll
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\obj\Release\net10.0\PacsViewer.Application.pdb
+D:\WebProjects\MyProjects\PacsViewerWeb\BE\PacsViewer.Application\obj\Release\net10.0\ref\PacsViewer.Application.dll

@@ -1,0 +1,13 @@
+{
+  "_huongDan": "Sửa file này rồi tải lại trang (F5), không cần build lại. Bỏ trống \"\" hoặc xoá dòng nào thì mục đó không hiển thị. Ảnh nền: đặt file AnhNen_*.png|jpg|webp vào thư mục assets/images; mục anhNen bên dưới chỉ để thêm chú thích cho từng ảnh (không bắt buộc).",
+  "tenDonViCapTren": "SỞ Y TẾ HỒ CHÍ MINH",
+  "tenDonVi": "BỆNH VIỆN SÀI GÒN HỖ TRỢ VÀ SINH SẢN",
+  "tenUngDung": "PACS Viewer",
+  "moTaDangNhap": "Đăng nhập để xem hình ảnh chẩn đoán",
+  "diaChi": "87 Lý Chiêu Hoàng, Phường Bình Phú, TP Hồ Chí Minh",
+  "email": "lienhe@benhvien.vn",
+  "huongDanHoTro": "Gặp vấn đề khi đăng nhập, vui lòng liên hệ bộ phận Công nghệ thông tin của bệnh viện.",
+  "banQuyen": "©2026 PACS Viewer",
+  "mauThuongHieu": { "tu": "#E5484D", "den": "#A3262B" },
+  "anhNen": []
+}

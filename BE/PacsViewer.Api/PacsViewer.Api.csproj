@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PacsViewer.Application\PacsViewer.Application.csproj" />
+    <ProjectReference Include="..\PacsViewer.Infrastructure\PacsViewer.Infrastructure.csproj" />
+    <ProjectReference Include="..\PacsViewer.Contracts\PacsViewer.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.10" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>3b23084e-98cf-478b-816e-0962386ab6ec</UserSecretsId>
+  </PropertyGroup>
+
+</Project>

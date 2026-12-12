@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "tXSsNo26eIQ=",
+  "success": true,
+  "projectFilePath": "D:\\WebProjects\\MyProjects\\PacsViewerWeb\\BE\\PacsViewer.Application\\PacsViewer.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\KKYBBNL\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.10\\microsoft.extensions.dependencyinjection.abstractions.10.0.10.nupkg.sha512"
+  ],
+  "logs": []
+}

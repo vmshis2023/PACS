@@ -1,0 +1,104 @@
+:root {
+  --app-primary: #2f6fb3;
+  --app-primary-hover: #275d97;
+  --app-link: #2f62a8;
+  --app-bg: #ffffff;
+  --app-surface: #ffffff;
+  --app-showcase-bg: #f3f5f3;
+  --app-text: #101828;
+  --app-text-muted: #667085;
+  --app-border: #e4e7ec;
+  --app-toggle-bg: #f2f4f7;
+}
+
+[data-theme='dark'] {
+  --app-primary: #5b8fd6;
+  --app-primary-hover: #77a3e0;
+  --app-link: #8fb2ea;
+  --app-bg: #0f1115;
+  --app-surface: #1a1d23;
+  --app-showcase-bg: #15181d;
+  --app-text: #e7eaf0;
+  --app-text-muted: #98a2b3;
+  --app-border: #2a2f38;
+  --app-toggle-bg: #20242b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--app-bg);
+  color: var(--app-text);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Chuông thông báo lắc: lắc ~0,9 giây rồi nghỉ, lặp lại mỗi 4 giây. Dùng: class "app-bell-shake" */
+.app-bell-shake {
+  display: inline-block;
+  transform-origin: 50% 10%;
+  animation: app-bell-shake 4s ease-in-out infinite;
+}
+
+@keyframes app-bell-shake {
+  0%,
+  22%,
+  100% {
+    transform: rotate(0);
+  }
+  3% {
+    transform: rotate(18deg);
+  }
+  6% {
+    transform: rotate(-16deg);
+  }
+  9% {
+    transform: rotate(12deg);
+  }
+  12% {
+    transform: rotate(-10deg);
+  }
+  15% {
+    transform: rotate(6deg);
+  }
+  18% {
+    transform: rotate(-4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-bell-shake {
+    animation: none;
+  }
+}
+
+/* Cửa sổ (Modal) không cuộn theo trang: khung cố định, chỉ phần nội dung bên trong có thanh cuộn. */
+.ant-modal {
+  top: 16px !important;
+  padding-bottom: 0 !important;
+  max-width: calc(100vw - 16px);
+}
+.ant-modal .ant-modal-container {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 32px);
+}
+.ant-modal .ant-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.ant-modal-wrap {
+  overflow: hidden !important;
+}

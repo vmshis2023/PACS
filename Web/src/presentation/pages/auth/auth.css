@@ -1,0 +1,371 @@
+/* ===== Trang đăng nhập: ảnh bên trái, form bên phải ===== */
+.auth-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+/* ---- Khối ảnh ---- */
+.auth-showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  background: var(--app-showcase-bg);
+  border-right: 1px solid var(--app-border);
+}
+
+/* Ảnh rộng 90% nửa bên trái, chiều cao tự theo tỉ lệ ảnh */
+.auth-showcase__inner {
+  width: 90%;
+  text-align: center;
+}
+
+/* Khung ảnh nền: ảnh cũ + lớp ảnh mới chạy hiệu ứng (hero-transition.css) */
+.auth-hero {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+/* Ảnh đang hiển thị nằm trong luồng: rộng 100%, cao theo tỉ lệ → khung tự co giãn.
+   Chặn chiều cao tối đa để ảnh dọc/vuông không tràn màn hình (khi đó ảnh thu lại, vẫn giữ tỉ lệ). */
+.auth-hero > .auth-hero__img {
+  position: relative;
+  height: auto;
+  max-height: calc(100vh - 260px);
+  max-height: calc(100dvh - 260px);
+}
+
+.auth-hero__layer {
+  position: absolute;
+  inset: 0;
+}
+
+.auth-hero__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+}
+
+/* Không có ảnh AnhNen_*: hiện logo + tên đơn vị */
+.auth-showcase__inner--brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-showcase__inner--brand h2 {
+  margin: 8px 0 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.auth-showcase__inner--brand p {
+  margin: 0;
+  color: var(--app-text-muted);
+}
+
+.auth-showcase__caption {
+  margin-top: 32px;
+  min-height: 72px;
+}
+
+.auth-showcase__caption h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.auth-showcase__caption p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--app-text-muted);
+}
+
+.auth-showcase__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.auth-showcase__dots button {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--app-border);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.auth-showcase__dots button.is-active {
+  width: 18px;
+  background: var(--app-primary);
+}
+
+.auth-showcase__dots button:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+/* ---- Khối form ---- */
+.auth-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 40px;
+}
+
+.auth-panel__toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.auth-panel__body {
+  width: 100%;
+  max-width: 380px;
+  margin: auto;
+  padding: 32px 0;
+}
+
+/* Khối thương hiệu: logo + đơn vị cấp trên + tên BV + tên ứng dụng, căn giữa */
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 28px;
+  text-align: center;
+}
+
+.auth-brand__logo {
+  margin-bottom: 8px;
+}
+
+/* Logo màu trên nền tối: đặt lên nền trắng bo góc để không chìm */
+[data-theme='dark'] .auth-brand__logo {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff;
+  box-sizing: content-box;
+}
+
+.auth-brand__parent {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--app-text-muted);
+}
+
+.auth-brand__unit {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--app-text);
+}
+
+.auth-brand__slogan {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--app-text-muted);
+}
+
+.auth-brand__app {
+  margin: 10px 0 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--app-primary);
+}
+
+.auth-title {
+  margin: 0 0 12px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.auth-subtitle {
+  margin: 0 0 36px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--app-link);
+}
+
+.auth-form .ant-form-item-label > label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.auth-form__icon {
+  color: var(--app-text-muted);
+}
+
+.auth-form__warn {
+  color: #d97706;
+  font-size: 12px;
+}
+
+.auth-form__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -4px 0 20px;
+  font-size: 12px;
+}
+
+.auth-form__row .ant-checkbox-wrapper {
+  font-size: 12px;
+}
+
+/* Dòng cấu hình người dùng ngay dưới "Ghi nhớ đăng nhập" */
+.auth-form__row--setting {
+  margin-top: -12px;
+}
+
+.auth-form__bell {
+  color: #d97706;
+  font-size: 14px;
+}
+
+.auth-form__alert {
+  margin-bottom: 16px;
+}
+
+.auth-form__submit {
+  height: 44px;
+  font-weight: 600;
+}
+
+.auth-form__back {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.auth-link {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--app-link);
+  cursor: pointer;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+.auth-link:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.auth-footer {
+  display: grid;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--app-border);
+  font-size: 12px;
+  color: var(--app-text-muted);
+}
+
+.auth-footer p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.auth-footer__help {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--app-toggle-bg);
+  color: var(--app-text);
+}
+
+.auth-footer__copy {
+  font-size: 11px;
+}
+
+/* ===== Máy tính bảng dọc & điện thoại: ẩn ảnh, form toàn màn hình ===== */
+@media (max-width: 991px) {
+  .auth-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-showcase {
+    display: none;
+  }
+
+  .auth-panel {
+    padding: 20px 32px;
+  }
+
+  .auth-panel__body {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 575px) {
+  .auth-panel {
+    padding: 16px;
+  }
+
+  .auth-panel__body {
+    padding: 16px 0 24px;
+    margin-top: 8px;
+  }
+
+  .auth-brand {
+    margin-bottom: 20px;
+  }
+
+  .auth-brand__app {
+    font-size: 22px;
+  }
+
+  .auth-title {
+    font-size: 20px;
+  }
+
+  .auth-subtitle {
+    margin-bottom: 24px;
+  }
+
+  /* iOS tự phóng to khi ô nhập < 16px */
+  .auth-form .ant-input,
+  .auth-form .ant-input-password input {
+    font-size: 16px;
+  }
+
+  .auth-footer {
+    margin-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-showcase__dots button {
+    transition: none;
+  }
+}

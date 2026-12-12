@@ -1,0 +1,555 @@
+.pacs-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: #0a0a0a;
+}
+
+.pacs-topbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #141414;
+  border-bottom: 1px solid #262626;
+  flex-wrap: wrap;
+}
+
+/* Logo (bệnh viện/công ty) cạnh tên viewer: nền trắng để logo nền sáng đọc được trên thanh tối */
+.pacs-logo {
+  height: 36px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 6px;
+  padding: 2px 6px;
+  display: block;
+}
+.pacs-topbar .pacs-brand {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #1677ff;
+  white-space: nowrap;
+}
+
+/* Mỗi nút là 1 "unit"; thanh công cụ tối đa 2 dòng, nút dư được đưa vào menu "..." (xem Toolbar.tsx). */
+.pacs-unit {
+  display: inline-flex;
+}
+.pacs-more-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 240px;
+}
+
+/* Vạch chia nhóm: hẹp, sát nút */
+.pacs-topbar .ant-divider-vertical {
+  margin: 0 2px;
+}
+
+/* Nút toolbar to hơn cho dễ bấm (cỡ như viewer TraCuuKQOnline: 38px, icon 18px). */
+.pacs-topbar .ant-btn,
+.pacs-more-grid .ant-btn {
+  height: var(--pacs-btn-size, 38px);
+}
+.pacs-topbar .ant-btn-icon-only,
+.pacs-more-grid .ant-btn-icon-only {
+  width: var(--pacs-btn-size, 38px);
+  min-width: var(--pacs-btn-size, 38px);
+}
+.pacs-topbar .ant-btn .anticon,
+.pacs-more-grid .ant-btn .anticon {
+  font-size: var(--pacs-btn-icon, 18px);
+}
+.pacs-topbar .ant-color-picker-trigger {
+  width: var(--pacs-btn-size, 38px);
+  height: var(--pacs-btn-size, 38px);
+}
+
+.pacs-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.pacs-series-panel {
+  width: calc(var(--pacs-thumb-w, 130px) + 18px);
+  flex-shrink: 0;
+  background: #0f0f0f;
+  border-right: 1px solid #262626;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+/* Header ngăn cách giữa các bệnh nhân trong panel series. */
+.pacs-patient-header {
+  position: sticky;
+  top: -8px;
+  z-index: 2;
+  margin: 4px -8px 8px;
+  padding: 7px 10px;
+  background: #1a2a44;
+  border-top: 1px solid #1677ff55;
+  border-bottom: 1px solid #1677ff33;
+  line-height: 1.35;
+}
+.pacs-patient-header .name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e6f0ff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pacs-patient-header .count {
+  font-size: 11px;
+  color: #8ca6cc;
+}
+
+.pacs-series-card {
+  border: 1px solid #262626;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  overflow: hidden;
+  background: #141414;
+  transition: border-color 0.15s;
+}
+
+.pacs-series-card:hover {
+  border-color: #1677ff55;
+}
+
+.pacs-series-card.active {
+  border-color: #1677ff;
+}
+
+/* !important: loadImageToCanvas gắn width/height inline = số pixel canvas -> tràn thẻ khi thẻ hẹp (mobile) */
+.pacs-series-thumb {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  /* object-fit: canvas scale đều + canh giữa dù panel hẹp (không méo, không lệch). */
+  object-fit: contain;
+  background: #000;
+  display: block;
+}
+
+/* Thanh tiến trình nạp ảnh của series (nằm dưới thumbnail). */
+.pacs-series-thumbbox {
+  position: relative;
+}
+/* Vạch mảnh 3px dính đáy thumbnail. */
+.pacs-series-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+}
+.pacs-series-progress .bar {
+  height: 100%;
+  background: #1677ff;
+  transition: width 0.15s linear;
+}
+
+/* Vạch tiến trình đọc file ở mép trên vùng ảnh (không chặn thao tác). */
+.pacs-load-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 30%;
+  background: #1677ff;
+  z-index: 30;
+  animation: pacs-strip 1s ease-in-out infinite;
+}
+@keyframes pacs-strip {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(340%); }
+}
+
+.pacs-series-meta {
+  padding: 5px 7px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #bfbfbf;
+}
+
+.pacs-series-meta .mod {
+  display: inline-block;
+  background: #1677ff22;
+  color: #4a9bff;
+  border-radius: 3px;
+  padding: 0 5px;
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.pacs-viewport-wrap {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Spin bọc viewport: cho wrapper + container chiếm trọn chiều cao để canvas có kích thước thật. */
+.pacs-spin-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.pacs-spin-wrap > .ant-spin-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Khung chứa lưới viewport. */
+.pacs-grid-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: #000;
+}
+
+.pacs-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 2px;
+  background: #262626; /* khe lưới */
+}
+
+/* Khi phóng to 1 ô: ô đó phủ toàn khung, các ô khác ẩn. */
+.pacs-grid.maximized {
+  gap: 0;
+}
+
+.pacs-cell {
+  position: relative;
+  background: #000;
+  overflow: hidden;
+  border: 1px solid transparent;
+}
+
+.pacs-cell.active {
+  border-color: #1677ff;
+  box-shadow: inset 0 0 0 1px #1677ff;
+}
+
+.pacs-cell.is-max {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 / -1 !important;
+  z-index: 10;
+}
+
+.pacs-cell.hidden {
+  display: none;
+}
+
+.pacs-cell-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.pacs-cell-overlay {
+  position: absolute;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--pacs-overlay-color, #e6e6e6);
+  text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+  z-index: 5;
+  max-width: 70%;
+}
+.pacs-cell-overlay.tl {
+  top: 6px;
+  left: 8px;
+}
+.pacs-cell-overlay.br {
+  bottom: 6px;
+  right: 8px;
+  text-align: right;
+}
+.pacs-cell-overlay .mod {
+  display: inline-block;
+  background: #1677ff33;
+  color: #67a8ff;
+  border-radius: 3px;
+  padding: 0 5px;
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+.pacs-cell-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3f3f3f;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.pacs-empty {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #595959;
+  font-size: 14px;
+  text-align: center;
+  padding: 20px;
+  pointer-events: none;
+}
+
+/* Bảng chọn bố cục trong Popover. */
+.pacs-layout-grid-pick {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 6px;
+}
+
+.pacs-sync-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 220px;
+}
+.pacs-sync-menu .ant-checkbox-wrapper {
+  margin: 0;
+}
+.pacs-sync-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid #303030;
+}
+
+.pacs-tag-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ---- Tùy chọn / phím tắt ---- */
+.pacs-pref-sub {
+  color: #8c8c8c;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.pacs-pref-lang {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.pacs-pref-title {
+  color: #1677ff;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.pacs-pref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 10px 20px;
+}
+.pacs-pref-grid > * {
+  min-width: 0;
+}
+.pacs-pref-grid .pacs-pref-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pacs-pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pacs-pref-row.wide {
+  justify-content: flex-start;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.pacs-pref-row.wide {
+  flex-wrap: wrap;
+}
+.pacs-pref-row.wide .pacs-pref-label {
+  min-width: min(260px, 100%);
+  overflow: visible;
+}
+.pacs-pref-hint {
+  color: #8c8c8c;
+  font-size: 12px;
+}
+.pacs-pref-label {
+  font-size: 13px;
+  color: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pacs-pref-key {
+  min-width: 64px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #434343;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.pacs-pref-key:hover {
+  border-color: #1677ff;
+}
+.pacs-pref-key.capturing {
+  border-color: #1677ff;
+  background: #1677ff22;
+}
+.pacs-pref-key.dup {
+  border-color: #ff4d4f;
+  color: #ff7875;
+}
+
+/* Điện thoại: viewport ở trên, khung thumbnail xuống đáy màn hình và cuộn ngang. */
+@media (max-width: 640px) {
+  /* nhóm nút tự xuống dòng gọn, bỏ vạch chia */
+  .pacs-topbar .pacs-brand {
+    display: none;
+  }
+  .pacs-logo {
+    max-width: 120px;
+  }
+  .pacs-topbar {
+    gap: 6px 10px;
+    justify-content: flex-start;
+  }
+  .pacs-body {
+    flex-direction: column;
+  }
+  .pacs-viewport-wrap {
+    order: 1;
+    flex: 1;
+    min-height: 0;
+  }
+  .pacs-series-panel {
+    order: 2;
+    width: 100%;
+    height: auto; /* vừa đủ nội dung thẻ, không chừa khoảng trống */
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-right: none;
+    border-top: 1px solid #262626;
+    padding: 6px;
+  }
+  .pacs-patient-group {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .pacs-patient-header {
+    position: sticky;
+    left: 0;
+    top: auto;
+    margin: 0;
+    width: 92px;
+    flex-shrink: 0;
+    border: 1px solid #1677ff55;
+    border-radius: 6px;
+    white-space: normal;
+  }
+  .pacs-patient-header .name {
+    white-space: normal;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+  }
+  .pacs-series-card {
+    width: calc(var(--pacs-thumb-w, 130px) * 0.86);
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+  .pacs-series-meta {
+    max-height: 62px;
+    overflow: hidden;
+  }
+}
+
+/* Overlay khi đang kéo file từ máy vào */
+.pacs-drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(22, 119, 255, 0.18);
+  border: 3px dashed #1677ff;
+  color: #e6f0ff;
+  font-size: 18px;
+  pointer-events: none;
+}
+.pacs-series-card {
+  scroll-margin-top: 44px;
+  scroll-margin-left: 100px;
+}
+
+.pacs-cine-speed {
+  width: 220px;
+}
+.pacs-cine-fps {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.pacs-cine-presets {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+/* Thông báo đang tải ca chụp, nằm giữa vùng viewport */
+.pacs-center-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #d0d7e2;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+/* Bảng chọn icon cho nhóm nút */
+.pacs-icon-pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 38px);
+  gap: 4px;
+  width: min(420px, calc(100vw - 48px));
+  max-height: 300px;
+  overflow-y: auto;
+}

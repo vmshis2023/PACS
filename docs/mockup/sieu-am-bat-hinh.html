@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Mockup - Bắt hình siêu âm</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .left { flex: 1 1 58%; padding: 12px 6px 12px 12px; gap: 10px; }
+  .right { flex: 1 1 42%; padding: 12px 12px 12px 6px; gap: 10px; min-width: 360px; overflow: auto; }
+  #live { width: 100%; aspect-ratio: 4/3; display: block; background: #000; border-radius: 8px; }
+  .liveWrap { position: relative; }
+  .rec { position: absolute; left: 12px; top: 12px; background: #dc2626; color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 13px; display: none; }
+  .rec.on { display: block; animation: bl 1s infinite; }
+  @keyframes bl { 50% { opacity: .45; } }
+  .ctrl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .big { font-size: 15px; padding: 9px 18px; }
+  .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .it { position: relative; border: 2px solid var(--line); border-radius: 6px; background: #05080d; aspect-ratio: 4/3; overflow: hidden; cursor: grab; }
+  .it.sel { border-color: var(--pri); }
+  .it.drag { opacity: .4; }
+  .it.over { outline: 2px dashed var(--pri); }
+  .it img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+  .it .no { position: absolute; left: 4px; top: 4px; background: var(--pri); color: #fff; border-radius: 10px; min-width: 20px; text-align: center; font-size: 12px; padding: 0 5px; }
+  .it .vid { position: absolute; right: 4px; bottom: 4px; background: #000a; color: #fff; font-size: 11px; padding: 0 6px; border-radius: 8px; }
+  .it .bar { position: absolute; left: 0; right: 0; bottom: 0; display: none; justify-content: center; gap: 4px; background: #000b; padding: 3px; }
+  .it:hover .bar { display: flex; }
+  .it .bar button { border: 0; background: #1b2636; color: #fff; border-radius: 4px; padding: 1px 7px; cursor: pointer; font-size: 12px; }
+  .it .ck { position: absolute; right: 4px; top: 4px; }
+  /* cắt ảnh */
+  #crop { position: fixed; inset: 0; background: #000c; display: none; place-items: center; z-index: 9; }
+  #crop.on { display: grid; }
+  #crop .box { background: #fff; border-radius: 10px; padding: 12px; width: min(720px, 94vw); }
+  #cv { width: 100%; display: block; background: #000; cursor: crosshair; border-radius: 6px; }
+  .sheetP { background: #fff; border: 1px solid #aab; box-shadow: 0 2px 8px #0002; padding: 10px; }
+  .sheetP .g { display: grid; gap: 4px; }
+  .sheetP .g div { background: #05080d; aspect-ratio: 4/3; }
+  .sheetP .g img { width: 100%; height: 100%; object-fit: contain; display: block; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <b>PACS · Bắt hình siêu âm</b>
+  <span>Máy: US-HS2200 (AE: HS2200) · Cổng bắt hình: Video 1</span><span class="sp"></span>
+  <a href="#">← Trả kết quả</a>
+</div>
+<div class="pt">
+  <span><em>Họ tên</em><strong>TRAN THI E</strong></span><span><em>Mã BN</em>26047501</span><span><em>Năm sinh / Giới</em>1992 · Nữ</span>
+  <span><em>Mã ca chụp</em>261209.0201</span><span><em>Chỉ định</em>Siêu âm thai</span>
+</div>
+
+<div class="main">
+  <!-- Trái: hình trực tiếp -->
+  <div class="pane left">
+    <div class="liveWrap card" style="padding:8px">
+      <canvas id="live" width="640" height="480"></canvas>
+      <span class="rec" id="rec">● REC <b id="tm">00:00</b></span>
+    </div>
+    <div class="ctrl">
+      <button class="btn pri big" id="snap">📷 Chụp ảnh (F9)</button>
+      <button class="btn big" id="recBtn">⏺ Quay video (F10)</button>
+      <span style="flex:1"></span>
+      <label class="note">Nguồn <select id="src" style="width:auto;display:inline-block"><option>Video 1 (cổng bắt hình)</option><option>Camera USB</option></select></label>
+    </div>
+    <p class="note">Hình trực tiếp ở đây chỉ là hình mô phỏng. Khi triển khai thật, hình lấy từ thẻ bắt hình/camera. Chụp ảnh sẽ lưu vào danh sách bên phải.</p>
+  </div>
+
+  <!-- Phải: ảnh đã chụp -->
+  <div class="pane right">
+    <div class="card" style="padding:10px">
+      <div class="ctrl" style="margin-bottom:8px">
+        <b>Ảnh/video đã chụp</b><span class="note" id="cnt"></span><span style="flex:1"></span>
+        <button class="btn sm" id="selAll">Chọn hết để in</button>
+        <button class="btn sm bad" id="delSel">Xoá ảnh đã tích</button>
+      </div>
+      <div class="gal" id="gal"></div>
+      <p class="note" style="margin-bottom:0">Kéo thả để đổi thứ tự in · tích ô góc phải để chọn in · rê chuột lên ảnh để cắt hoặc xoá. Số trên ảnh là số thứ tự in trên phiếu.</p>
+    </div>
+    <div class="card" style="padding:10px">
+      <div class="ctrl" style="margin-bottom:8px"><b>Bố cục phiếu</b><span style="flex:1"></span>
+        <span class="seg" id="lay"><button class="btn sm" data-n="2">2 ảnh</button><button class="btn sm on" data-n="4">4 ảnh</button><button class="btn sm" data-n="6">6 ảnh</button></span></div>
+      <div class="sheetP"><div class="g" id="sheet"></div></div>
+    </div>
+    <div class="ctrl"><button class="btn pri">Lưu vào ca chụp</button><button class="btn">Xem phiếu kết quả</button></div>
+  </div>
+</div>
+
+<div id="crop"><div class="box">
+  <b>Cắt ảnh</b> <span class="note">Kéo chuột trên ảnh để chọn vùng giữ lại</span>
+  <canvas id="cv" style="margin-top:8px"></canvas>
+  <div class="ctrl" style="margin-top:8px"><span style="flex:1"></span><button class="btn" id="cNo">Huỷ</button><button class="btn" id="cReset">Bỏ vùng chọn</button><button class="btn pri" id="cOk">Áp dụng</button></div>
+</div></div>
+<div class="ribbon">Mockup tĩnh, chưa nối dữ liệu</div>
+
+<script>
+  // ---------- hình trực tiếp mô phỏng ----------
+  const live = document.getElementById('live'), lc = live.getContext('2d');
+  let t = 0;
+  function draw() {
+    t += 0.03;
+    lc.fillStyle = '#000'; lc.fillRect(0, 0, 640, 480);
+    lc.save(); lc.translate(320, 20);
+    const g = lc.createRadialGradient(0, 0, 10, 0, 0, 470); g.addColorStop(0, '#6b7280'); g.addColorStop(1, '#030507');
+    lc.beginPath(); lc.moveTo(0, 0); lc.arc(0, 0, 450, Math.PI * 0.2, Math.PI * 0.8); lc.closePath(); lc.fillStyle = g; lc.fill();
+    lc.clip();
+    for (let i = 0; i < 700; i++) { const a = Math.sin(i * 12.9 + t) * 43758; const r = a - Math.floor(a); lc.fillStyle = `rgba(200,210,220,${r * 0.28})`; lc.fillRect((r * 997 % 640) - 320, (r * 733 % 470), 2, 2); }
+    lc.fillStyle = '#05080a'; lc.beginPath(); lc.ellipse(0, 230, 80 + Math.sin(t) * 4, 55, 0, 0, 7); lc.fill();
+    lc.fillStyle = '#9aa7b3'; lc.beginPath(); lc.ellipse(10, 235, 28, 22, 0.4 + Math.sin(t * 2) * 0.1, 0, 7); lc.fill();
+    lc.restore();
+    lc.fillStyle = '#e2e8f0'; lc.font = '14px Segoe UI'; lc.fillText('TRAN THI E · 26047501', 10, 20); lc.fillText('Convex 3.5 MHz  G 62  D 14cm', 10, 465);
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  // ---------- danh sách ảnh ----------
+  const items = []; let id = 0, dragId = null;
+  const gal = document.getElementById('gal');
+  function addImage(video) {
+    const c = document.createElement('canvas'); c.width = 640; c.height = 480; c.getContext('2d').drawImage(live, 0, 0);
+    items.push({ id: ++id, url: c.toDataURL('image/jpeg', .85), sel: true, video: video || null });
+    render();
+  }
+  function render() {
+    gal.innerHTML = ''; let n = 0;
+    items.forEach(it => {
+      if (it.sel) n++;
+      const d = document.createElement('div'); d.className = 'it' + (it.sel ? ' sel' : ''); d.draggable = true; d.dataset.id = it.id;
+      d.innerHTML = `<img src="${it.url}">${it.sel ? `<span class="no">${n}</span>` : ''}<input class="ck" type="checkbox" ${it.sel ? 'checked' : ''}>${it.video ? `<span class="vid">▶ ${it.video}</span>` : ''}
+        <div class="bar"><button data-a="crop">✂ Cắt</button><button data-a="del">🗑 Xoá</button></div>`;
+      d.querySelector('.ck').onclick = e => { e.stopPropagation(); it.sel = !it.sel; render(); };
+      d.querySelector('[data-a=del]').onclick = e => { e.stopPropagation(); items.splice(items.indexOf(it), 1); render(); };
+      d.querySelector('[data-a=crop]').onclick = e => { e.stopPropagation(); openCrop(it); };
+      d.ondragstart = () => { dragId = it.id; d.classList.add('drag'); };
+      d.ondragend = () => { dragId = null; render(); };
+      d.ondragover = e => { e.preventDefault(); d.classList.add('over'); };
+      d.ondragleave = () => d.classList.remove('over');
+      d.ondrop = e => { e.preventDefault(); const from = items.findIndex(x => x.id === dragId), to = items.indexOf(it); if (from >= 0 && from !== to) { const [m] = items.splice(from, 1); items.splice(to, 0, m); } render(); };
+      gal.appendChild(d);
+    });
+    document.getElementById('cnt').textContent = `${items.length} mục · ${n} được chọn in`;
+    renderSheet();
+  }
+  function renderSheet() {
+    const per = +document.querySelector('#lay .on').dataset.n, s = document.getElementById('sheet');
+    s.style.gridTemplateColumns = per === 6 ? 'repeat(3,1fr)' : 'repeat(2,1fr)'; s.innerHTML = '';
+    const pick = items.filter(i => i.sel).slice(0, per);
+    for (let i = 0; i < per; i++) { const d = document.createElement('div'); d.innerHTML = pick[i] ? `<img src="${pick[i].url}">` : ''; s.appendChild(d); }
+  }
+  document.getElementById('snap').onclick = () => addImage();
+  document.getElementById('selAll').onclick = () => { items.forEach(i => i.sel = true); render(); };
+  document.getElementById('delSel').onclick = () => { for (let i = items.length - 1; i >= 0; i--) if (items[i].sel) items.splice(i, 1); render(); };
+  document.querySelectorAll('#lay .btn').forEach(b => b.onclick = () => { document.querySelectorAll('#lay .btn').forEach(x => x.classList.remove('on')); b.classList.add('on'); renderSheet(); });
+  addEventListener('keydown', e => { if (e.key === 'F9') { e.preventDefault(); addImage(); } if (e.key === 'F10') { e.preventDefault(); toggleRec(); } });
+
+  // ---------- quay video (mô phỏng: lưu ảnh đại diện + thời lượng) ----------
+  let recStart = 0, tmr = null;
+  const rec = document.getElementById('rec'), tm = document.getElementById('tm'), rb = document.getElementById('recBtn');
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  function toggleRec() {
+    if (!tmr) { recStart = Date.now(); rec.classList.add('on'); rb.textContent = '⏹ Dừng quay (F10)'; rb.classList.add('bad');
+      tmr = setInterval(() => tm.textContent = fmt(Math.floor((Date.now() - recStart) / 1000)), 250); }
+    else { clearInterval(tmr); tmr = null; rec.classList.remove('on'); rb.textContent = '⏺ Quay video (F10)'; rb.classList.remove('bad');
+      addImage(fmt(Math.max(1, Math.round((Date.now() - recStart) / 1000)))); }
+  }
+  rb.onclick = toggleRec;
+
+  // ---------- cắt ảnh ----------
+  const cv = document.getElementById('cv'), cx = cv.getContext('2d'); let cur = null, img = new Image(), r = null, st = null;
+  function openCrop(it) { cur = it; r = null; img = new Image(); img.onload = () => { cv.width = img.width; cv.height = img.height; paint(); document.getElementById('crop').classList.add('on'); }; img.src = it.url; }
+  function paint() { cx.drawImage(img, 0, 0); if (r) { cx.fillStyle = '#0008'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h); cx.strokeStyle = '#4ade80'; cx.lineWidth = 2; cx.strokeRect(r.x, r.y, r.w, r.h); } }
+  const pos = e => { const b = cv.getBoundingClientRect(); return { x: (e.clientX - b.left) * cv.width / b.width, y: (e.clientY - b.top) * cv.height / b.height }; };
+  cv.onmousedown = e => { st = pos(e); r = { x: st.x, y: st.y, w: 0, h: 0 }; };
+  cv.onmousemove = e => { if (!st) return; const p = pos(e); r = { x: Math.min(st.x, p.x), y: Math.min(st.y, p.y), w: Math.abs(p.x - st.x), h: Math.abs(p.y - st.y) }; paint(); };
+  addEventListener('mouseup', () => st = null);
+  document.getElementById('cReset').onclick = () => { r = null; paint(); };
+  document.getElementById('cNo').onclick = () => document.getElementById('crop').classList.remove('on');
+  document.getElementById('cOk').onclick = () => {
+    if (r && r.w > 8 && r.h > 8) { const o = document.createElement('canvas'); o.width = r.w; o.height = r.h; o.getContext('2d').drawImage(img, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h); cur.url = o.toDataURL('image/jpeg', .9); }
+    document.getElementById('crop').classList.remove('on'); render();
+  };
+
+  // vài ảnh mẫu ban đầu
+  setTimeout(() => { addImage(); addImage(); addImage(); addImage('00:12'); }, 400);
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+/* Dùng chung cho 3 mockup (HTML tĩnh, chỉ để thống nhất bố cục) */
+:root { --pri:#1677ff; --bg:#f3f5f9; --card:#fff; --line:#d9dee8; --txt:#1f2937; --mut:#6b7280; --ok:#16a34a; --warn:#d97706; --bad:#dc2626; --dark:#0b0f16; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font: 14px/1.45 "Segoe UI", Arial, sans-serif; color: var(--txt); background: var(--bg); display: flex; flex-direction: column; }
+.topbar { background: #0f2a4a; color: #fff; padding: 8px 16px; display: flex; align-items: center; gap: 16px; }
+.topbar b { font-size: 15px; }
+.topbar .sp { flex: 1; }
+.topbar a { color: #9ec5ff; text-decoration: none; font-size: 13px; }
+.pt { background: #fff; border-bottom: 1px solid var(--line); padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; }
+.pt span em { font-style: normal; color: var(--mut); margin-right: 4px; }
+.pt strong { color: #0b3b8f; }
+.main { flex: 1; min-height: 0; display: flex; }
+.pane { min-width: 0; display: flex; flex-direction: column; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.btn { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; color: var(--txt); }
+.btn:hover { border-color: var(--pri); color: var(--pri); }
+.btn.pri { background: var(--pri); border-color: var(--pri); color: #fff; }
+.btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.btn.bad { background: #fff; border-color: var(--bad); color: var(--bad); }
+.btn.sm { padding: 3px 9px; font-size: 12px; }
+.btn.on { background: #e6f0ff; border-color: var(--pri); color: var(--pri); }
+.seg { display: inline-flex; }
+.seg .btn { border-radius: 0; margin-left: -1px; }
+.seg .btn:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.seg .btn:last-child { border-radius: 0 6px 6px 0; }
+label.f { display: block; font-weight: 600; margin: 10px 0 4px; font-size: 13px; }
+input[type=text], input[type=number], select, textarea { width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; font: inherit; background: #fff; }
+textarea { resize: vertical; }
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1; min-width: 0; }
+.tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; background: #e5e7eb; color: #374151; }
+.tag.ok { background: #dcfce7; color: #166534; }
+.tag.warn { background: #fef3c7; color: #92400e; }
+.note { color: var(--mut); font-size: 12px; }
+.ribbon { position: fixed; right: 10px; bottom: 8px; background: #fffbe6; border: 1px solid #ffe58f; color: #8a6d00; padding: 4px 10px; border-radius: 6px; font-size: 12px; }
+/* khung ảnh tối */
+.view { background: var(--dark); color: #cbd5e1; position: relative; overflow: hidden; }
+.view .ovl { position: absolute; font-size: 12px; text-shadow: 0 0 3px #000; line-height: 1.5; }
+.tools { display: flex; gap: 4px; padding: 6px; background: #121a26; flex-wrap: wrap; }
+.tools .t { width: 34px; height: 34px; border-radius: 6px; background: #1b2636; color: #cbd5e1; display: grid; place-items: center; font-size: 15px; cursor: pointer; border: 0; }
+.tools .t:hover, .tools .t.on { background: var(--pri); color: #fff; }
+.tools .sep { width: 1px; background: #2a3750; margin: 0 4px; }

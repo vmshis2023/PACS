@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Mockup - Trả kết quả X-quang</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .left { flex: 1 1 55%; background: #000; }
+  .right { flex: 1 1 45%; background: var(--bg); overflow: auto; padding: 12px; }
+  .main.m-img .right { display: none; }
+  .main.m-form .left { display: none; }
+  .main.m-form .right { max-width: 900px; margin: 0 auto; }
+  .xray { position: absolute; inset: 0; display: grid; place-items: center; }
+  .xray svg { width: 62%; max-height: 92%; filter: drop-shadow(0 0 12px #0008); }
+  .thumbs { display: flex; gap: 6px; padding: 6px; background: #121a26; }
+  .thumbs .th { width: 70px; height: 56px; border: 2px solid #2a3750; border-radius: 4px; background: #05080d; display: grid; place-items: center; font-size: 11px; color: #94a3b8; cursor: pointer; }
+  .thumbs .th.on { border-color: var(--pri); }
+  .hist { font-size: 12px; color: var(--mut); }
+  .acts { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0 0; display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 10px; }
+  .acts .sp { flex: 1; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <b>PACS · Trả kết quả X-quang</b>
+  <span class="seg" id="mode">
+    <button class="btn sm on" data-m="">Chia đôi</button>
+    <button class="btn sm" data-m="m-img">Chỉ ảnh</button>
+    <button class="btn sm" data-m="m-form">Chỉ kết quả</button>
+  </span>
+  <span class="sp"></span>
+  <a href="#">← Danh sách ca chụp</a>
+  <span>BS. Nguyễn Văn A</span>
+</div>
+
+<div class="pt">
+  <span><em>Họ tên</em><strong>NGUYEN VAN B</strong></span>
+  <span><em>Mã BN</em>26047428</span>
+  <span><em>Năm sinh / Giới</em>1985 · Nữ</span>
+  <span><em>Mã ca chụp</em>261209.0134</span>
+  <span><em>Chỉ định</em>X-quang ngực thẳng</span>
+  <span><em>Khoa chỉ định</em>Khám bệnh</span>
+  <span><em>Máy</em>XMARUM · DX</span>
+  <span><em>Trạng thái</em><span class="tag warn">Đang đọc</span></span>
+</div>
+
+<div class="main" id="main">
+  <!-- ===== TRÁI: ảnh ===== -->
+  <div class="pane left">
+    <div class="tools">
+      <button class="t on" title="Chọn">➤</button><button class="t" title="Độ sáng (W/L)">☀</button><button class="t" title="Phóng to">⊕</button>
+      <button class="t" title="Di chuyển">✥</button><button class="t" title="Xoay">⟳</button><span class="sep"></span>
+      <button class="t" title="Đo độ dài">⟋</button><button class="t" title="Đo góc">∠</button><button class="t" title="Chữ nhật">▭</button>
+      <button class="t" title="Elip">◯</button><button class="t" title="Xoá chú thích">🗑</button><span class="sep"></span>
+      <button class="t" title="Đảo màu">◐</button><button class="t" title="Lật ngang">⇄</button><button class="t" title="Đặt lại">↺</button>
+      <span class="sep"></span><button class="t" title="Toàn màn hình">⛶</button>
+    </div>
+    <div class="view" style="flex:1">
+      <div class="xray">
+        <svg viewBox="0 0 400 480" aria-label="Ảnh X-quang ngực (minh hoạ)">
+          <defs><radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#4b5563"/><stop offset="1" stop-color="#111827"/></radialGradient></defs>
+          <rect width="400" height="480" fill="#05070a"/>
+          <ellipse cx="200" cy="250" rx="170" ry="215" fill="url(#g)" opacity=".55"/>
+          <ellipse cx="135" cy="240" rx="62" ry="120" fill="#0b0f14"/><ellipse cx="265" cy="240" rx="62" ry="120" fill="#0b0f14"/>
+          <rect x="191" y="40" width="18" height="400" fill="#cbd5e1" opacity=".7"/>
+          <path d="M120 120 Q200 70 280 120" stroke="#e2e8f0" stroke-width="6" fill="none" opacity=".7"/>
+          <g stroke="#e2e8f0" stroke-width="5" fill="none" opacity=".55"><path d="M70 160 Q135 190 190 150"/><path d="M70 200 Q135 235 190 195"/><path d="M72 240 Q135 275 190 235"/><path d="M78 280 Q135 315 190 275"/><path d="M330 160 Q265 190 210 150"/><path d="M330 200 Q265 235 210 195"/><path d="M328 240 Q265 275 210 235"/><path d="M322 280 Q265 315 210 275"/></g>
+          <ellipse cx="225" cy="300" rx="50" ry="60" fill="#6b7280" opacity=".6"/>
+        </svg>
+      </div>
+      <div class="ovl" style="left:10px;top:8px">NGUYEN VAN B<br>26047428 · 1985 · F<br>261209.0134</div>
+      <div class="ovl" style="right:10px;top:8px;text-align:right">DX · PA<br>XMARUM<br>09/12/2026 10:43</div>
+      <div class="ovl" style="left:10px;bottom:8px">W 4000 · L 2000<br>Zoom 100%</div>
+      <div class="ovl" style="right:10px;bottom:8px">Ảnh 1/2</div>
+    </div>
+    <div class="thumbs">
+      <div class="th on">Ảnh 1<br>PA</div><div class="th">Ảnh 2<br>LAT</div>
+      <span class="sp" style="flex:1"></span>
+      <button class="btn sm" style="align-self:center">Chọn ảnh in</button>
+    </div>
+  </div>
+
+  <!-- ===== PHẢI: kết quả ===== -->
+  <div class="pane right">
+    <div class="card" style="padding:12px">
+      <div class="row">
+        <div>
+          <label class="f" style="margin-top:0">Mẫu kết quả</label>
+          <select><option>X-quang ngực thẳng - bình thường</option><option>X-quang ngực thẳng - viêm phổi</option><option>X-quang cột sống thắt lưng</option><option>(Không dùng mẫu)</option></select>
+        </div>
+        <div style="flex:0 0 130px"><label class="f" style="margin-top:0">&nbsp;</label><button class="btn" style="width:100%">Áp dụng mẫu</button></div>
+      </div>
+
+      <label class="f">Kỹ thuật</label>
+      <textarea rows="2">Chụp X-quang ngực thẳng (PA), tư thế đứng.</textarea>
+
+      <label class="f">Mô tả</label>
+      <textarea rows="9">- Nhu mô hai phổi sáng đều, không thấy tổn thương nốt, đám mờ bất thường.
+- Trung thất cân đối, không rộng.
+- Bóng tim không to.
+- Cung động mạch chủ, cung động mạch phổi không giãn.
+- Không thấy tràn dịch, tràn khí màng phổi hai bên.
+- Vòm hoành hai bên bình thường.
+- Hệ thống xương sườn, xương đòn hai bên bình thường.</textarea>
+
+      <label class="f">Kết luận</label>
+      <textarea rows="3">Hiện tại không thấy bất thường trên phim chụp X-quang tim phổi thẳng.</textarea>
+
+      <div class="row">
+        <div><label class="f">Đề nghị</label><input type="text" placeholder="Đề nghị (nếu có)"></div>
+        <div><label class="f">Bác sĩ đọc</label><select><option>BS. Nguyễn Văn A</option><option>BS. Trần Thị B</option></select></div>
+      </div>
+      <div class="row">
+        <div><label class="f">Kỹ thuật viên</label><select><option>KTV. Lê Văn C</option></select></div>
+        <div><label class="f">Ngày giờ trả KQ</label><input type="text" value="09/12/2026 11:24"></div>
+      </div>
+      <div class="row" style="align-items:flex-end">
+        <div><label class="f">Số phim</label><input type="number" value="1"></div>
+        <div><label class="f">Loại phim</label><select><option>Phim số (không in)</option><option>13x18</option><option>24x30</option><option>35x43</option></select></div>
+        <div><label class="f"><input type="checkbox" checked> In có chữ ký số</label></div>
+      </div>
+
+      <p class="hist">Lưu lần cuối: 09/12/2026 11:20 bởi BS. Nguyễn Văn A · Chưa duyệt</p>
+    </div>
+
+    <div class="acts">
+      <button class="btn pri">Lưu (Ctrl+S)</button>
+      <button class="btn">Lưu và in (Ctrl+I)</button>
+      <button class="btn">In phiếu (Ctrl+P)</button>
+      <span class="sp"></span>
+      <button class="btn ok">Duyệt kết quả</button>
+      <button class="btn bad">Huỷ duyệt</button>
+    </div>
+  </div>
+</div>
+<div class="ribbon">Mockup tĩnh, chưa nối dữ liệu</div>
+<script>
+  const main = document.getElementById('main');
+  document.querySelectorAll('#mode .btn').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#mode .btn').forEach(x => x.classList.remove('on')); b.classList.add('on');
+    main.className = 'main ' + b.dataset.m;
+  });
+  document.querySelectorAll('.tools .t').forEach(t => t.onclick = () => { if (!'🗑↺⛶'.includes(t.textContent)) { t.parentNode.querySelectorAll('.t').forEach(x => x.classList.remove('on')); t.classList.add('on'); } });
+  document.querySelectorAll('.thumbs .th').forEach(t => t.onclick = () => { document.querySelectorAll('.thumbs .th').forEach(x => x.classList.remove('on')); t.classList.add('on'); });
+</script>
+</body>
+</html>

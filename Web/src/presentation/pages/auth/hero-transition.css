@@ -1,0 +1,278 @@
+/* Hiệu ứng chuyển ảnh nền trang đăng nhập — lấy từ TOBOard (frontend/src/presentation/layouts/auth-layout/hero-transition.css) */
+.login-hero-incoming,
+.login-hero-outgoing {
+  animation-duration: 900ms;
+  animation-timing-function: cubic-bezier(.22, .61, .36, 1);
+  animation-fill-mode: both;
+}
+
+.login-hero-outgoing { animation-name: login-hero-fade-out; }
+.login-hero-fade { animation-name: login-hero-fade-in; }
+.login-hero-push { animation-name: login-hero-push-in; }
+.login-hero-outgoing-push { animation-name: login-hero-push-out; }
+.login-hero-split { animation-name: login-hero-split; }
+.login-hero-iris { animation-name: login-hero-iris; }
+.login-hero-cover { animation-name: login-hero-cover; }
+.login-hero-swirl { animation-name: login-hero-swirl; }
+.login-hero-page {
+  animation-name: login-hero-page;
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+.login-hero-wipe { animation-name: login-hero-wipe; }
+.login-hero-reveal { animation-name: login-hero-reveal; }
+.login-hero-uncover { animation-name: login-hero-hold; }
+.login-hero-outgoing-uncover {
+  z-index: 1;
+  animation-name: login-hero-push-out;
+}
+.login-hero-flash { animation-name: login-hero-flash; }
+.login-hero-fall-over { animation-name: login-hero-fall-over; transform-origin: center bottom; }
+.login-hero-drape { animation-name: login-hero-drape; transform-origin: center top; }
+.login-hero-peel { animation-name: login-hero-peel; transform-origin: right bottom; }
+.login-hero-ripple { animation-name: login-hero-ripple; }
+.login-hero-ripple::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 28%, #fff7 30%, transparent 32%, transparent 39%, #fff4 41%, transparent 43%);
+  animation: login-hero-ripple-wave 900ms ease-out both;
+}
+.login-hero-clock {
+  animation-name: login-hero-clock;
+  mask-image: conic-gradient(from -90deg, #000 var(--login-hero-angle), transparent 0);
+}
+.login-hero-flip { animation-name: login-hero-flip; }
+.login-hero-cube { animation-name: login-hero-cube; transform-origin: right center; }
+.login-hero-outgoing-cube { animation-name: login-hero-cube-out; transform-origin: left center; }
+.login-hero-zoom { animation-name: login-hero-zoom; }
+.login-hero-pan { animation-name: login-hero-pan; }
+.login-hero-rotate { animation-name: login-hero-rotate; }
+.login-hero-window { animation-name: login-hero-window; }
+.login-hero-orbit { animation-name: login-hero-orbit; }
+.login-hero-fly-through { animation-name: login-hero-fly-through; }
+.login-hero-tiled { animation-name: login-hero-hold; }
+
+@property --login-hero-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+
+.login-hero-tile {
+  clip-path: inset(var(--top) var(--right) var(--bottom) var(--left));
+  animation: 570ms ease-out var(--delay) both;
+}
+
+.login-hero-dissolve .login-hero-tile { animation-name: login-hero-tile-fade; }
+.login-hero-checkerboard .login-hero-tile { animation-name: login-hero-tile-open; }
+.login-hero-blinds .login-hero-tile { animation-name: login-hero-blind-open; }
+.login-hero-random-bars .login-hero-tile { animation-name: login-hero-bar-open; }
+.login-hero-curtains .login-hero-tile { animation-name: login-hero-curtain; }
+.login-hero-doors .login-hero-tile { animation-name: login-hero-door; }
+.login-hero-comb .login-hero-tile { animation-name: login-hero-comb; }
+
+@keyframes login-hero-hold {
+  from, to { opacity: 1; }
+}
+
+@keyframes login-hero-tile-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes login-hero-tile-open {
+  from {
+    clip-path: inset(
+      calc(var(--top) + var(--half-height)) calc(var(--right) + var(--half-width))
+      calc(var(--bottom) + var(--half-height)) calc(var(--left) + var(--half-width))
+    );
+  }
+  to { clip-path: inset(var(--top) var(--right) var(--bottom) var(--left)); }
+}
+
+@keyframes login-hero-blind-open {
+  from { clip-path: inset(var(--top) var(--right) calc(var(--bottom) + 2 * var(--half-height)) var(--left)); }
+  to { clip-path: inset(var(--top) var(--right) var(--bottom) var(--left)); }
+}
+
+@keyframes login-hero-bar-open {
+  from { clip-path: inset(var(--top) calc(var(--right) + 2 * var(--half-width)) var(--bottom) var(--left)); }
+  to { clip-path: inset(var(--top) var(--right) var(--bottom) var(--left)); }
+}
+
+@keyframes login-hero-curtain {
+  from { transform: translateX(calc(var(--direction) * 50%)) skewY(calc(var(--direction) * 9deg)); }
+  to { transform: translateX(0) skewY(0); }
+}
+
+@keyframes login-hero-door {
+  from { opacity: 0; transform: perspective(1100px) rotateY(calc(var(--direction) * 85deg)); }
+  to { opacity: 1; transform: perspective(1100px) rotateY(0); }
+}
+
+@keyframes login-hero-comb {
+  from { transform: translateX(calc(var(--direction) * 100%)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes login-hero-reveal {
+  from { opacity: 0; transform: translateX(9%) scale(.96); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes login-hero-flash {
+  0% { opacity: 0; }
+  30% { opacity: .7; filter: brightness(1.45); }
+  100% { opacity: 1; filter: brightness(1); }
+}
+
+@keyframes login-hero-fall-over {
+  from { opacity: 0; transform: perspective(1000px) rotateX(85deg); }
+  to { opacity: 1; transform: perspective(1000px) rotateX(0); }
+}
+
+@keyframes login-hero-drape {
+  from { opacity: 0; transform: skewX(16deg) scaleY(.03); }
+  to { opacity: 1; transform: skewX(0) scaleY(1); }
+}
+
+@keyframes login-hero-peel {
+  from { opacity: 0; clip-path: polygon(100% 100%, 100% 100%, 100% 100%, 100% 100%); }
+  45% { opacity: 1; clip-path: polygon(100% 18%, 100% 100%, 18% 100%, 68% 68%); }
+  to { opacity: 1; clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 0); }
+}
+
+@keyframes login-hero-ripple {
+  0% { opacity: 0; clip-path: circle(0%); transform: scale(.94); }
+  38% { opacity: .85; clip-path: circle(51%); transform: scale(1.035); }
+  66% { opacity: 1; clip-path: circle(75%); transform: scale(.985); }
+  100% { opacity: 1; clip-path: circle(75%); transform: scale(1); }
+}
+
+@keyframes login-hero-ripple-wave {
+  from { opacity: .9; transform: scale(.16); }
+  to { opacity: 0; transform: scale(2.4); }
+}
+
+@keyframes login-hero-clock {
+  from { --login-hero-angle: 0deg; }
+  to { --login-hero-angle: 360deg; }
+}
+
+@keyframes login-hero-flip {
+  from { opacity: 0; transform: perspective(1200px) rotateY(90deg); }
+  to { opacity: 1; transform: perspective(1200px) rotateY(0); }
+}
+
+@keyframes login-hero-cube {
+  from { opacity: 0; transform: perspective(1000px) translateX(40%) rotateY(65deg); }
+  to { opacity: 1; transform: perspective(1000px) translateX(0) rotateY(0); }
+}
+
+@keyframes login-hero-cube-out {
+  from { opacity: 1; transform: perspective(1000px) rotateY(0); }
+  to { opacity: 0; transform: perspective(1000px) translateX(-42%) rotateY(-65deg); }
+}
+
+@keyframes login-hero-zoom {
+  from { opacity: 0; transform: scale(.25); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes login-hero-pan {
+  from { opacity: 0; transform: translate(-12%, 7%) scale(1.18); }
+  to { opacity: 1; transform: translate(0) scale(1); }
+}
+
+@keyframes login-hero-rotate {
+  from { opacity: 0; transform: rotate(-90deg) scale(.55); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+
+@keyframes login-hero-window {
+  from { clip-path: inset(48% 48% round 20px); }
+  to { clip-path: inset(0 round 0); }
+}
+
+@keyframes login-hero-orbit {
+  from { opacity: 0; transform: translate(35%, -42%) rotate(35deg) scale(.62); }
+  55% { opacity: 1; transform: translate(-5%, -9%) rotate(-7deg) scale(.92); }
+  to { opacity: 1; transform: translate(0) rotate(0) scale(1); }
+}
+
+@keyframes login-hero-fly-through {
+  from { opacity: 0; transform: perspective(1100px) translateZ(900px); }
+  to { opacity: 1; transform: perspective(1100px) translateZ(0); }
+}
+
+@keyframes login-hero-fade-out {
+  0%, 20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes login-hero-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes login-hero-push-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes login-hero-push-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes login-hero-split {
+  from { clip-path: inset(0 50%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes login-hero-iris {
+  from { clip-path: circle(0% at center); }
+  to { clip-path: circle(75% at center); }
+}
+
+@keyframes login-hero-cover {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes login-hero-swirl {
+  from {
+    opacity: 0;
+    clip-path: circle(0% at center);
+    transform: rotate(-40deg) scale(.65);
+  }
+  to {
+    opacity: 1;
+    clip-path: circle(75% at center);
+    transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes login-hero-page {
+  from { opacity: 0; transform: perspective(1200px) rotateY(-87deg); }
+  to { opacity: 1; transform: perspective(1200px) rotateY(0deg); }
+}
+
+@keyframes login-hero-wipe {
+  from { clip-path: polygon(0 0, 0 0, 0 0, 0 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-hero-incoming,
+  .login-hero-outgoing {
+    animation-name: login-hero-fade-in;
+    animation-duration: 1ms;
+  }
+  .login-hero-tile,
+  .login-hero-ripple::after { animation: none; }
+  .login-hero-ripple::after { display: none; }
+  .login-hero-outgoing { animation-name: login-hero-fade-out; }
+}

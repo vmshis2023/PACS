@@ -1,0 +1,37 @@
+.theme-toggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--app-toggle-bg);
+  border: 1px solid var(--app-border);
+}
+
+.theme-toggle button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--app-text-muted);
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.theme-toggle button.is-active {
+  background: var(--app-surface);
+  color: #f5a623;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.12);
+}
+
+[data-theme='dark'] .theme-toggle button.is-active {
+  color: #9ab6ff;
+}
+
+.theme-toggle button:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 1px;
+}

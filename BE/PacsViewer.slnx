@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="PacsViewer.Api/PacsViewer.Api.csproj" />
+  <Project Path="PacsViewer.Application/PacsViewer.Application.csproj" />
+  <Project Path="PacsViewer.Contracts/PacsViewer.Contracts.csproj" />
+  <Project Path="PacsViewer.Domain/PacsViewer.Domain.csproj" />
+  <Project Path="PacsViewer.Infrastructure/PacsViewer.Infrastructure.csproj" />
+</Solution>
